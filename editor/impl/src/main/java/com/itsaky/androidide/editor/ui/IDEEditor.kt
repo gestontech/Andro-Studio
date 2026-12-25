@@ -440,31 +440,6 @@ open class IDEEditor @JvmOverloads constructor(
     return EditorPreferences.tabSize
   }
 
-  /**
-   * Insert text at the current cursor position. This helper is intended for
-   * editor toolbars, snippet actions and future quick-insert features.
-   * The editor's normal document-change pipeline is preserved by editing the
-   * underlying Sora text buffer rather than replacing the whole document.
-   */
-  fun insertTextAtCursor(value: CharSequence) {
-    if (isReleased || value.isEmpty()) return
-    val line = cursor.leftLine
-    val column = cursor.leftColumn
-    text.insert(line, column, value)
-  }
-
-  /**
-   * Insert a paired token (for example parentheses or braces) and leave the
-   * cursor between the opening and closing tokens.
-   */
-  fun insertPairedToken(open: String, close: String) {
-    if (isReleased || open.isEmpty() || close.isEmpty()) return
-    val line = cursor.leftLine
-    val column = cursor.leftColumn
-    text.insert(line, column, open + close)
-    setSelection(line, column + open.length)
-  }
-
   override fun beginSearchMode() {
     throw UnsupportedOperationException(
       "Search ActionMode is not supported. Use CodeEditorView.beginSearch() instead.")

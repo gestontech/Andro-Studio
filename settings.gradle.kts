@@ -116,7 +116,7 @@ if (FDroidConfig.hasRead && FDroidConfig.isFDroidBuild) {
   }
 }
 
-rootProject.name = "Andro Studio"
+rootProject.name = "AndroidIDE"
 
 // keep this sorted alphabetically
 include(
