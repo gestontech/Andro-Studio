@@ -28,7 +28,7 @@ plugins {
 
 
 
-description = "Gradle Plugin for projects that are built with AndroidIDE"
+description = "Gradle Plugin for projects that are built with Andro Studio"
 
 tasks.named<Test>("test") {
   useJUnitPlatform()
@@ -71,24 +71,24 @@ gradlePlugin {
     create("initScriptPlugin") {
       id = "${BuildConfig.packageName}.init"
       implementationClass = "${BuildConfig.packageName}.gradle.AndroidIDEInitScriptPlugin"
-      displayName = "AndroidIDE Init Script Gradle Plugin"
-      description = "Init script Gradle plugin for projects that are built with AndroidIDE"
+      displayName = "Andro Studio Init Script Gradle Plugin"
+      description = "Init script Gradle plugin for projects that are built with Andro Studio"
       tags.set(setOf("androidide", "init"))
     }
 
     create("gradlePlugin") {
       id = BuildConfig.packageName
       implementationClass = "${BuildConfig.packageName}.gradle.AndroidIDEGradlePlugin"
-      displayName = "AndroidIDE Gradle Plugin"
-      description = "Gradle plugin for projects that are built with AndroidIDE"
+      displayName = "Andro Studio Gradle Plugin"
+      description = "Gradle plugin for projects that are built with Andro Studio"
       tags.set(setOf("androidide", "gradle"))
     }
 
     create("logsenderPlugin") {
       id = "${BuildConfig.packageName}.logsender"
       implementationClass = "${BuildConfig.packageName}.gradle.LogSenderPlugin"
-      displayName = "AndroidIDE LogSender Gradle Plugin"
-      description = "Gradle plugin for applying LogSender-specific configuration to projects that are built with AndroidIDE"
+      displayName = "Andro Studio LogSender Gradle Plugin"
+      description = "Gradle plugin for applying LogSender-specific configuration to projects that are built with Andro Studio"
       tags.set(setOf("androidide", "logsender"))
     }
   }

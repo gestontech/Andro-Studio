@@ -30,7 +30,7 @@ apply {
 
 
 
-description = "AndroidIDE Logging Framework"
+description = "Andro Studio Logging Framework"
 
 dependencies {
     compileOnly(projects.utilities.frameworkStubs)

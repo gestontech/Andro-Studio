@@ -70,7 +70,7 @@ import java.text.SimpleDateFormat
 private val log = LoggerFactory.getLogger("ParseUtilsKt")
 
 // TODO : We need a more descriptive string here
-private const val DEFAULT_STRING_VALUE = "AndroidIDE"
+private const val DEFAULT_STRING_VALUE = "Andro Studio"
 
 private val stringResolver =
   fun(it: Value?): String? {

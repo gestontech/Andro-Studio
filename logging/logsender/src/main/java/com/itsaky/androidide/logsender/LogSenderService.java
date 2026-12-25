@@ -44,7 +44,7 @@ public class LogSenderService extends Service {
   private static final int NOTIFICATION_ID = 644;
   private static final String NOTIFICATION_CHANNEL_NAME = "LogSender Service";
   private static final String NOTIFICATION_TITLE = "LogSender Service";
-  private static final String NOTIFICATION_TEXT = "Connected to AndroidIDE";
+  private static final String NOTIFICATION_TEXT = "Connected to Andro Studio";
   private static final String NOTIFICATION_CHANNEL_ID = "ide.logsender.service";
   public static final String ACTION_START_SERVICE = "ide.logsender.service.start";
   public static final String ACTION_STOP_SERVICE = "ide.logsender.service.stop";
@@ -88,7 +88,7 @@ public class LogSenderService extends Service {
     boolean result = false;
     try {
       result = logSender.bind(getApplicationContext());
-      Logger.debug("Bind to AndroidIDE:", result);
+      Logger.debug("Bind to Andro Studio:", result);
     } catch (Exception err) {
       Logger.error(getString(R.string.msg_bind_service_failed), err);
     }
@@ -109,7 +109,7 @@ public class LogSenderService extends Service {
     Logger.debug("[LogSenderService] [onTaskRemoved]", rootIntent);
 
     if (!logSender.isConnected() && !logSender.isBinding()) {
-      Logger.debug("Not bound to AndroidIDE. Ignored.");
+      Logger.debug("Not bound to Andro Studio. Ignored.");
       return;
     }
 
@@ -122,7 +122,7 @@ public class LogSenderService extends Service {
   public void onDestroy() {
     Logger.debug("[LogSenderService] [onDestroy]");
     if (!logSender.isConnected() && !logSender.isBinding()) {
-      Logger.debug("Not bound to AndroidIDE. Ignored.");
+      Logger.debug("Not bound to Andro Studio. Ignored.");
       return;
     }
 

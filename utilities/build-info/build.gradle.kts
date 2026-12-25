@@ -35,7 +35,7 @@ plugins {
   id("com.vanniktech.maven.publish.base")
 }
 
-description = "Information about the AndroidIDE build"
+description = "Information about the Andro Studio build"
 
 val buildInfoGenDir: Provider<Directory> = project.layout.buildDirectory.dir("generated/buildInfo")
   .also { it.get().asFile.createDirectory() }

@@ -34,7 +34,7 @@ gradlePlugin {
     create("desugaring") {
       id = "com.itsaky.androidide.desugaring"
       implementationClass = "com.itsaky.androidide.desugaring.DesugarGradlePlugin"
-      displayName = "AndroidIDE Method Desugaring Plugin"
+      displayName = "Andro Studio Method Desugaring Plugin"
       description = "Gradle plugin for method desugaring in Android projects."
     }
   }

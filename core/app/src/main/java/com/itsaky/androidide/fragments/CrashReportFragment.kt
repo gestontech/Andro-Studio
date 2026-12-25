@@ -112,7 +112,7 @@ class CrashReportFragment : Fragment() {
   }
 
   private fun reportTrace(report: String) {
-    ClipboardUtils.copyText("AndroidIDE CrashLog", report)
+    ClipboardUtils.copyText("Andro Studio CrashLog", report)
     val url = BuildInfo.REPO_URL + "/issues"
     val intent = Intent()
     intent.action = Intent.ACTION_VIEW

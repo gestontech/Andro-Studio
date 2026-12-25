@@ -20,6 +20,7 @@ package com.itsaky.androidide.activities.editor
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import android.view.KeyEvent
 import android.text.TextUtils
 import android.view.Menu
 import android.view.MenuItem
@@ -494,6 +495,36 @@ open class EditorHandlerActivity : ProjectHandlerActivity(), IEditorHandler {
 
   override fun areFilesSaving(): Boolean {
     return editorViewModel.areFilesSaving
+  }
+
+  override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 &&
+      event.isCtrlPressed && !event.isAltPressed && handleShortcut(event)
+    ) {
+      return true
+    }
+    return super.dispatchKeyEvent(event)
+  }
+
+  /** Raccourcis clavier : Ctrl+S, Ctrl+F, Ctrl+Maj+F, Ctrl+W. */
+  private fun handleShortcut(event: KeyEvent): Boolean {
+    when (event.keyCode) {
+      KeyEvent.KEYCODE_S -> saveAllAsync(true, true, true, null, null)
+      KeyEvent.KEYCODE_F ->
+        if (event.isShiftPressed) {
+          if (ProjectManagerImpl.getInstance().getWorkspace() == null) return false
+          findInProjectDialog.show()
+        } else {
+          getCurrentEditor()?.beginSearch() ?: return false
+        }
+      KeyEvent.KEYCODE_W -> {
+        val index = editorViewModel.getCurrentFileIndex()
+        if (index < 0) return false
+        closeFile(index) {}
+      }
+      else -> return false
+    }
+    return true
   }
 
   override fun closeFile(index: Int, runAfter: () -> Unit) {

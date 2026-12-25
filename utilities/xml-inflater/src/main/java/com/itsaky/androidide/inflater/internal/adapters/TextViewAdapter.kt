@@ -132,7 +132,7 @@ open class TextViewAdapter<T : TextView> : ViewAdapter<T>() {
   @SuppressLint("SetTextI18n")
   override fun applyBasic(view: IView) {
     super.applyBasic(view)
-    (view.view as? TextView)?.text = "AndroidIDE"
+    (view.view as? TextView)?.text = "Andro Studio"
   }
 
   protected open fun parseTextStyle(value: String): Int {

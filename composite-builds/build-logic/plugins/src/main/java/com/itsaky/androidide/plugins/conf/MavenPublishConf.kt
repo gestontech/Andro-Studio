@@ -89,7 +89,7 @@ fun Project.configureMavenPublish() {
       developers {
         developer {
           id.set("androidide")
-          name.set("AndroidIDE")
+          name.set("Andro Studio")
           url.set(ProjectConfig.PROJECT_SITE)
         }
       }

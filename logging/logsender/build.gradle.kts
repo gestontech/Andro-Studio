@@ -30,7 +30,7 @@ apply {
 
 
 
-description = "LogSender is used to read logs from applications built with AndroidIDE"
+description = "LogSender is used to read logs from applications built with Andro Studio"
 
 android {
   namespace = "${BuildConfig.packageName}.logsender"
