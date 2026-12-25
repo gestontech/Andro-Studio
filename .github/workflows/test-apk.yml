@@ -1,0 +1,52 @@
+name: APK de test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ANDROIDIDE_TEST: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Fetch logback-android
+        run: |
+          d=composite-builds/external/logback-android
+          if [ ! -d "$d/logback-core" ]; then
+            rm -rf "$d"
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android "$d"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :core:app:assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AndroStudio-debug
+          path: core/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Publish in GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "test-${{ github.run_number }}-${{ github.run_attempt }}" \
+            core/app/build/outputs/apk/debug/*.apk \
+            --target "${{ github.sha }}" --prerelease \
+            --title "Andro Studio (test ${{ github.run_number }})" \
+            --notes "APK de test (debug), non destiné à la version finale."
