@@ -1,0 +1,11 @@
+ANDRO STUDIO - FIRST BRANDING PASS
+
+Changed:
+- App launcher/display name: AndroidIDE -> Andro Studio
+
+Preserved intentionally:
+- Original AndroidIDE logo/icon assets
+- Original package/application ID and namespaces
+- Existing source code and build configuration
+
+Build status: NOT BUILT OR DEVICE-TESTED. This source archive is prepared for the next build and verification stage.
